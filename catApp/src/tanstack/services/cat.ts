@@ -8,17 +8,20 @@ import {
   uploadCatImage,
   voteCat,
 } from "../../api/catApi";
-
-// querykey dosri file mai lai k jao
+import { SelectedImage } from "@/src/types/cat";
 
 export const useUploadCat = (subId: string) => {
   const qc = useQueryClient();
-  return useMutation({
-    // mutationFn: uploadCatImage,
-    mutationFn: (image) => uploadCatImage(image, subId),
+
+  return useMutation<any, Error, SelectedImage>({
+    mutationFn: (image: SelectedImage) => uploadCatImage(image, subId),
+
     onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: ["cat-images", subId] });
+      await qc.invalidateQueries({
+        queryKey: ["cat-images", subId],
+      });
     },
+
     onError: (error) => {
       console.log("Upload Error:", error);
     },

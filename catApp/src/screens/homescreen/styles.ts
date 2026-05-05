@@ -9,17 +9,16 @@ const styles = StyleSheet.create({
     paddingTop: metrics.height(40),
     paddingHorizontal: metrics.width(10),
     backgroundColor: colors.background,
+  },
+  containerInner: {
+    // flex: 1,
     justifyContent: "center",
+    alignItems: "center",
   },
-  list: {
-    // padding: 8,
-  },
-  card: {
-    // marginBottom: 10,
-  },
+
   image: {
     width: "100%",
-    aspectRatio: 1, // 🔥 prevents stretching
+    aspectRatio: 1,
     borderRadius: metrics.width(12),
   },
   buttonWrapper: {
@@ -34,14 +33,15 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     color: colors.text,
-    // fontFamily: 'Figtree-Medium',
     fontSize: metrics.scaleFont(13),
     marginTop: metrics.height(10),
   },
   mainContent: {
     justifyContent: "space-between",
-    // alignItems: "center",
-    // alignSelf: "center",
+  },
+  rowColumn: {
+    gap: 12,
+    alignItems: "center",
   },
 });
 

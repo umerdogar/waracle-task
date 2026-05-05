@@ -7,7 +7,6 @@ import {
   ImageBackground,
   Dimensions,
 } from "react-native";
-import AnimatedNumbers from "react-native-animated-numbers";
 
 import {
   useAddFavourite,
@@ -29,18 +28,9 @@ const CatCard = ({ item }: any) => {
   const { mutate: addFav } = useAddFavourite();
   const { mutate: removeFav } = useRemoveFavourite();
 
-  // check if current image is favourite
   const favourite = favourites?.find((f: any) => f.image_id === item.id);
 
   const isFavourite = Boolean(favourite);
-
-  const handleToggleFavourite = () => {
-    if (isFavourite) {
-      removeFav(favourite.id);
-    } else {
-      addFav(item.id);
-    }
-  };
 
   const { mutate: vote } = useVote();
   const { data: votes } = useVotes();
@@ -51,19 +41,28 @@ const CatCard = ({ item }: any) => {
   const downVotes = catVotes?.filter((v: any) => v.value === 0).length || 0;
 
   const score = upVotes - downVotes;
-  console.log("score", score);
+
+  const handleToggleFavourite = () => {
+    if (isFavourite) {
+      removeFav(favourite.id);
+    } else {
+      addFav(item.id);
+    }
+  };
 
   const handleVoteUp = () => {
     vote({ imageId: item.id, value: 1 });
   };
 
   const handleVoteDown = () => {
+    if (score <= 0) {
+      return;
+    }
     vote({ imageId: item.id, value: 0 });
   };
 
   return (
-    // <View style={styles.card}>
-    <View style={[styles.card, { width: cardWidth }]}>
+    <View style={[styles.card, { width: cardWidth, aspectRatio: 1 }]}>
       <ImageBackground
         source={{ uri: item.url }}
         style={styles.image}

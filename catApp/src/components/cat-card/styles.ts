@@ -5,13 +5,11 @@ import { colors } from "@/src/theme";
 
 const styles = StyleSheet.create({
   card: {
-    marginBottom: metrics.height(30),
+    marginBottom: metrics.height(50),
     borderRadius: 12,
     borderWidth: 2,
     borderColor: colors.border,
     elevation: 3,
-    height: "75%",
-    // width: "48%",
   },
   image: {
     width: "100%",
@@ -66,7 +64,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   scoreText: {
-    fontWeight: "600",
+    // fontWeight: "600",
     color: colors.text,
     marginTop: metrics.height(4),
     fontSize: metrics.scaleFont(12),

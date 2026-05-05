@@ -16,7 +16,7 @@ export const Container: React.FC<ContainerProps> = ({
         backgroundColor="#000000"
         barStyle="light-content"
       />
-      <View style={styles.innerContainer}>{children}</View>
+      {children}
     </View>
   );
 };

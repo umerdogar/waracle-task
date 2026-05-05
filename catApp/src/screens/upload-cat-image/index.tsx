@@ -1,23 +1,35 @@
-/// UploadCatImageScreen.tsx
-
 import React, { useRef, useState } from "react";
 import { Alert, Image, Text, TouchableOpacity, View } from "react-native";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import LottieView from "lottie-react-native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { RootStackParamList } from "@/src/navigation/types";
 
 import CameraPicker from "@/src/components/camera-picker";
 import { useUploadCat } from "@/src/tanstack/services/cat";
 import { Container, Header, Button } from "@/src/components";
 import styles from "./styles";
 import { Icons } from "@/src/assets/icons";
+import { SelectedImage } from "@/src/types/cat";
+import { SUB_IDS } from "@/src/constants/subIds";
 import { Toast } from "toastify-react-native";
 
-const UploadCatImageScreen = ({ navigation }: any) => {
+type NavigationProps = NativeStackNavigationProp<
+  RootStackParamList,
+  "UploadCatImage"
+>;
+
+type Props = {
+  navigation: NavigationProps;
+};
+
+const UploadCatImageScreen = ({ navigation }: Props) => {
   const bottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const [selectedImage, setSelectedImage] = useState<any>(null);
-
-  const { mutate, isPending } = useUploadCat("waracle_cat_id");
+  const [selectedImage, setSelectedImage] = useState<SelectedImage | null>(
+    null,
+  );
+  const { mutate, isPending } = useUploadCat(SUB_IDS.WARACLE_CAT);
 
   const openBottomSheet = () => {
     bottomSheetRef.current?.present();
@@ -31,7 +43,6 @@ const UploadCatImageScreen = ({ navigation }: any) => {
 
     mutate(selectedImage, {
       onSuccess: () => {
-        Alert.alert("Success", "Cat uploaded successfully");
         navigation.goBack();
       },
       onError: (error) => {
@@ -41,7 +52,7 @@ const UploadCatImageScreen = ({ navigation }: any) => {
           text1: "Unable to upload",
           text2: "Make sure it is a proper cat photo.",
           position: "top",
-          visibilityTime: 2000,
+          visibilityTime: 3000,
           autoHide: true,
           theme: "dark",
         });
@@ -64,13 +75,13 @@ const UploadCatImageScreen = ({ navigation }: any) => {
         ) : (
           <>
             <Image source={Icons.uploadImage} style={styles.uploadImageIcon} />
-            <Text style={styles.clickText}>+ Click here to select image</Text>
+            <Text style={styles.clickText}>Tap here to choose a cat image</Text>
           </>
         )}
         {selectedImage && (
           <TouchableOpacity
             style={styles.crossButton}
-            onPress={() => setSelectedImage("")}
+            onPress={() => setSelectedImage(null)}
           >
             <Image source={Icons.crossIcon} style={styles.crossImageIcon} />
           </TouchableOpacity>

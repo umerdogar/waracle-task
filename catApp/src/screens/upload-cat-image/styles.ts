@@ -1,4 +1,4 @@
-import { Dimensions, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 
 import { colors } from "@/src/theme";
 import { metrics } from "@/src/utils";
@@ -26,7 +26,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginTop: "10%",
-    // overflow: "hidden",
   },
   uploadImageIcon: {
     width: metrics.width(120),
